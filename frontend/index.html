@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+<title>Noddle — Swipe. Trade. Win.</title>
+<link rel="stylesheet" href="/static/css/style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ============ LOCK SCREEN ============ -->
+<div id="lock-screen" class="screen active">
+  <div class="lock-wrap">
+    <div class="brand">
+      <div class="brand-mark">N</div>
+      <h1>noddle</h1>
+      <p class="tagline">swipe right on your next winner</p>
+    </div>
+
+    <div class="pin-dots" id="pin-dots">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+    <p id="pin-error" class="pin-error"></p>
+
+    <div class="keypad" id="keypad">
+      <button class="key" data-key="1">1</button>
+      <button class="key" data-key="2">2</button>
+      <button class="key" data-key="3">3</button>
+      <button class="key" data-key="4">4</button>
+      <button class="key" data-key="5">5</button>
+      <button class="key" data-key="6">6</button>
+      <button class="key" data-key="7">7</button>
+      <button class="key" data-key="8">8</button>
+      <button class="key" data-key="9">9</button>
+      <button class="key key-ghost" data-key="clear">clear</button>
+      <button class="key" data-key="0">0</button>
+      <button class="key key-ghost" data-key="back">⌫</button>
+    </div>
+    <p class="lock-hint">Demo PIN is preset for this build.</p>
+  </div>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div id="app-shell" class="screen">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="brand-mark small">N</span>
+      <span class="brand-name">noddle</span>
+    </div>
+    <div class="topbar-right">
+      <div class="market-pill" id="market-pill">
+        <span class="dot-live"></span> NIFTY <span id="nifty-pct">--</span>
+      </div>
+      <button class="wallet-pill" id="wallet-pill">₹ <span id="wallet-amt">--</span></button>
+    </div>
+  </header>
+
+  <!-- ---------- SWIPE TAB ---------- -->
+  <section class="tab-panel active" id="tab-swipe">
+    <div class="swipe-header">
+      <h2>Today's Movers</h2>
+      <p id="swipe-sub" class="muted">Loading top performers…</p>
+    </div>
+
+    <div class="deck-area">
+      <div class="card-stack" id="card-stack"></div>
+      <div class="empty-deck" id="empty-deck" style="display:none;">
+        <div class="empty-emoji">📈</div>
+        <p>You've swiped through today's deck.</p>
+        <button class="btn-outline" id="reload-deck">Refresh</button>
+      </div>
+    </div>
+
+    <div class="swipe-actions">
+      <button class="round-btn skip" id="btn-skip" title="Skip">✕</button>
+      <button class="round-btn info" id="btn-info" title="Details">i</button>
+      <button class="round-btn like" id="btn-like" title="Watchlist">♥</button>
+    </div>
+  </section>
+
+  <!-- ---------- F&O TAB ---------- -->
+  <section class="tab-panel" id="tab-fno">
+    <div class="panel-header"><h2>F&amp;O</h2><p class="muted">Index derivatives — simulated chain</p></div>
+    <div class="index-row" id="fno-index-row"></div>
+    <div class="chain-wrap">
+      <div class="chain-head">
+        <span>CE LTP</span><span>Strike</span><span>PE LTP</span>
+      </div>
+      <div id="fno-chain-list" class="chain-list"></div>
+    </div>
+  </section>
+
+  <!-- ---------- PORTFOLIO TAB ---------- -->
+  <section class="tab-panel" id="tab-portfolio">
+    <div class="panel-header"><h2>Holdings</h2><p class="muted">Your positions &amp; P&amp;L</p></div>
+    <div class="portfolio-summary" id="portfolio-summary"></div>
+    <div id="holdings-list" class="holdings-list"></div>
+    <div class="panel-header sub"><h3>Order History</h3></div>
+    <div id="orders-list" class="orders-list"></div>
+  </section>
+
+  <!-- ---------- ACCOUNT TAB ---------- -->
+  <section class="tab-panel" id="tab-account">
+    <div class="panel-header"><h2>Account</h2></div>
+
+    <div class="account-card">
+      <div class="account-avatar">🧑‍💼</div>
+      <div>
+        <div class="account-name" id="acc-name">Noddle Trader</div>
+        <div class="kyc-badge" id="acc-kyc-badge">KYC: —</div>
+      </div>
+    </div>
+
+    <div class="balance-card">
+      <span class="muted">Available balance</span>
+      <div class="balance-amt" id="acc-balance">₹0</div>
+      <div class="balance-actions">
+        <button class="btn-solid" id="btn-add-funds">+ Add Funds</button>
+        <button class="btn-outline" id="btn-withdraw">Withdraw</button>
+      </div>
+    </div>
+
+    <div class="section-card" id="kyc-section">
+      <h3>KYC Verification</h3>
+      <div id="kyc-form-wrap"></div>
+    </div>
+
+    <div class="section-card" id="bank-section">
+      <h3>Bank Account</h3>
+      <div id="bank-form-wrap"></div>
+    </div>
+
+    <button class="btn-outline full danger" id="btn-logout">Lock App</button>
+  </section>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="swipe"><span class="nav-icon">🔥</span><span>Swipe</span></button>
+    <button class="nav-btn" data-tab="fno"><span class="nav-icon">⚡</span><span>F&amp;O</span></button>
+    <button class="nav-btn" data-tab="portfolio"><span class="nav-icon">💼</span><span>Portfolio</span></button>
+    <button class="nav-btn" data-tab="account"><span class="nav-icon">👤</span><span>Account</span></button>
+  </nav>
+</div>
+
+<!-- ---------- STOCK DETAIL MODAL ---------- -->
+<div id="stock-modal" class="modal-overlay">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ---------- TRADE MODAL ---------- -->
+<div id="trade-modal" class="modal-overlay">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div id="trade-body"></div>
+  </div>
+</div>
+
+<!-- ---------- TOAST ---------- -->
+<div id="toast" class="toast"></div>
+
+<script src="/static/js/api.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
