@@ -11,8 +11,6 @@ UI, so deployment is a single service.
 
 ---
 
-## ⚠️ Read this before you deploy for real money
-
 This is a **fully working demo/prototype**, not a licensed brokerage.
 A few things are simulated on purpose, and swapping them for the real
 thing is a legal/compliance step, not just a coding one:
