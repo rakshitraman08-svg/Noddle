@@ -35,7 +35,7 @@ touches real money or real personal documents.
 
 ## Features
 
-- **PIN lock screen** — 4-digit numeric keypad, default demo PIN **`0801`**
+- **PIN lock screen** — 4-digit numeric keypad, default demo PIN **`0000`**
 - **Swipe deck** — today's stocks ranked by % gain, swipe right to
   watchlist, left to skip, tap for a detail sheet with a price chart
 - **F&O tab** — NIFTY / BANKNIFTY / FINNIFTY spot price + simulated
@@ -58,7 +58,7 @@ uvicorn main:app --reload --port 8000
 ```
 
 Open **http://localhost:8000** — that's it, one server serves the API
-(`/api/*`) and the UI. The demo user (`trader1`, PIN `0801`) is seeded
+(`/api/*`) and the UI. The demo user (`trader1`, PIN `0000`) is seeded
 automatically on first run, with ₹2,50,000 of mock funds.
 
 To change the PIN, edit `DEFAULT_PIN` in `backend/app/seed.py` before
